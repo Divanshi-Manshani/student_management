@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Student Record Management</h2>
+    <form method="POST" action="/">
+        <input type="text" name="name" placeholder="Name">
+        <input type="text" name="roll" placeholder="RollNo.">
+        <input type="text" name="course" placeholder="Course">
+        <button type="submit">Add Student</button>
+    </form>
+    <h3>Student list</h3>
+    <table border="1">
+        <tr><th>ID</th><th>Name</th><th>RollNO.</th><th>Course</th></tr>
+        {% for s in students %}
+        <tr>
+            <td>{{s['id']}}</td>
+            <td>{{s['name']}}</td>
+            <td>{{s['roll']}}</td>
+            <td>{{s['course']}}</td>
+            <td><a href="/edit/{{ s['id'] }}">Edit</a></td>
+            <td><a href="/delete/{{ s['id'] }}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
